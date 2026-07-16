@@ -2,5 +2,5 @@
 
 
 
-![qingyingliu's GitHub stats](https://github-readme-stats.vercel.app/api?username=Lewin671)
+![qingyingliu's GitHub stats](https://ghstats.dev/api/card?username=lewin671&theme=catppuccin)
 
