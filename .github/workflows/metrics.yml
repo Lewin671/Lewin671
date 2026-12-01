@@ -10,26 +10,43 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
-      - name: Stats card
+      - name: stats (dark)
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=Lewin671&show_icons=true&theme=catppuccin_mocha&hide_border=true&include_all_commits=true&count_private=true&custom_title=qingyingliu's GitHub Stats
-          path: profile/stats.svg
+          options: username=Lewin671&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&custom_title=qingyingliu's GitHub Stats&bg_color=00000000&title_color=58a6ff&text_color=c9d1d9&icon_color=58a6ff&ring_color=58a6ff
+          path: profile/stats-dark.svg
           token: ${{ secrets.METRICS_TOKEN }}
           fail_on_error: true
-      - name: Top languages card
+      - name: stats (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=Lewin671&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&custom_title=qingyingliu's GitHub Stats&bg_color=00000000&title_color=0969da&text_color=1f2328&icon_color=0969da&ring_color=0969da
+          path: profile/stats-light.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          fail_on_error: true
+      - name: top-langs (dark)
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=Lewin671&layout=compact&langs_count=8&theme=catppuccin_mocha&hide_border=true
-          path: profile/top-langs.svg
+          options: username=Lewin671&layout=compact&langs_count=8&hide_border=true&bg_color=00000000&title_color=58a6ff&text_color=c9d1d9
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          fail_on_error: true
+      - name: top-langs (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Lewin671&layout=compact&langs_count=8&hide_border=true&bg_color=00000000&title_color=0969da&text_color=1f2328
+          path: profile/top-langs-light.svg
           token: ${{ secrets.METRICS_TOKEN }}
           fail_on_error: true
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch profile/stats.svg profile/top-langs.svg
           git add profile/*.svg
           git commit -m "Update README cards" || exit 0
           git push
