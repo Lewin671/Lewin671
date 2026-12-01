@@ -1,6 +1,3 @@
 ### Hi there 👋
 
-
-
-![qingyingliu's GitHub stats](https://ghstats.dev/api/card?username=lewin671&theme=catppuccin)
-
+![Lewin671's GitHub metrics](./github-metrics.svg)
